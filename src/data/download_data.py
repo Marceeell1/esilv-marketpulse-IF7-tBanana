@@ -1,16 +1,25 @@
 
 import yfinance as yf
 
-# Test
-ticker = "MSFT"
+# Les trois instruments financiers 
+instruments = {
+    "NASDAQ": "^IXIC",
+    "Microsoft": "MSFT",
+    "NVIDIA": "NVDA"
+}
 
-# Récupérer les cours sur une année
-data = yf.download(ticker, period="1y", interval="1d")
+# Télécharger les données sur une année
+for nom, symbole in instruments.items():
+    data = yf.download(
+        symbole,
+        period="1y",
+        interval="1d",
+        multi_level_index=False
+    )
 
-# Vérifier que les données ont bien été récupérées
-if data.empty:
-    print("Aucune donnée récupérée.")
-else:
-    data.to_csv("src/data/msft_data.csv")
-    print("Données téléchargées avec succès !")
-    print(data.head())
+    if data.empty:
+        print(f"Aucune donnée récupérée pour {nom}.")
+    else:
+        nom_fichier = f"src/data/{nom.lower()}_data.csv"
+        data.to_csv(nom_fichier)
+        print(f"Données de {nom} téléchargées avec succès !")
