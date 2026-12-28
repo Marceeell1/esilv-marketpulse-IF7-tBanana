@@ -1,27 +1,67 @@
-
-import pandas as pd
-
-# Fichiers à tester
-fichiers = [
-    "src/data/nasdaq_data.csv",
-    "src/data/microsoft_data.csv",
-    "src/data/nvidia_data.csv"
-]
+from data.check_data import check_prices
 
 
-def test_donnees_sans_valeurs_manquantes():
-    for fichier in fichiers:
-        data = pd.read_csv(fichier)
-        assert data.isnull().sum().sum() == 0
+def test_check_prices_cas_nominal():
+    prices = [
+        {"date": "2026-01-02", "close": 100.0},
+        {"date": "2026-01-05", "close": 105.0},
+    ]
+
+    resultat = check_prices(prices)
+
+    assert resultat == {
+        "missing_values": 0,
+        "duplicate_dates": 0,
+        "invalid_closes": 0,
+    }
 
 
-def test_dates_sans_doublons():
-    for fichier in fichiers:
-        data = pd.read_csv(fichier)
-        assert data["Date"].duplicated().sum() == 0
+def test_check_prices_liste_vide():
+    resultat = check_prices([])
+
+    assert resultat == {
+        "missing_values": 0,
+        "duplicate_dates": 0,
+        "invalid_closes": 0,
+    }
 
 
-def test_prix_positifs():
-    for fichier in fichiers:
-        data = pd.read_csv(fichier)
-        assert (data["Close"] > 0).all()
+def test_check_prices_date_en_double():
+    prices = [
+        {"date": "2026-01-02", "close": 100.0},
+        {"date": "2026-01-02", "close": 105.0},
+    ]
+
+    resultat = check_prices(prices)
+
+    assert resultat["duplicate_dates"] == 1
+
+
+def test_check_prices_prix_zero():
+    prices = [
+        {"date": "2026-01-02", "close": 0.0},
+    ]
+
+    resultat = check_prices(prices)
+
+    assert resultat["invalid_closes"] == 1
+
+
+def test_check_prices_valeur_manquante():
+    prices = [
+        {"date": "2026-01-02", "close": None},
+    ]
+
+    resultat = check_prices(prices)
+
+    assert resultat["missing_values"] == 1
+
+
+def test_check_prices_nan():
+    prices = [
+        {"date": "2026-01-02", "close": float("nan")},
+    ]
+
+    resultat = check_prices(prices)
+
+    assert resultat["missing_values"] == 1
