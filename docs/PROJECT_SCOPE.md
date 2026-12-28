@@ -7,6 +7,7 @@
 - Arnaud Bourbotte : données
 - Loïs Patane : calculs
 - Marcellin Milcent : dashboard
+- Date : 28/12/2026
 
 ## 2. Question financière et public visé
 
@@ -49,9 +50,13 @@ Interaction minimum : un contrôle pour choisir la période ou l'indicateur.
 
 ## 6. Backlog
 
-Les tâches sont dans les Issues GitHub : https://github.com/Marceeell1/esilv-marketpulse-IF7-tBanana/issues
+Toutes les Issues : https://github.com/Marceeell1/esilv-marketpulse-IF7-tBanana/issues
 
-Chaque Issue donne les critères d'acceptation, le développeur et le reviewer.
+- [Issue #3](https://github.com/Marceeell1/esilv-marketpulse-IF7-tBanana/issues/3) : Comparer deux instruments au benchmark. Développeur : Loïs. Reviewers : Arnaud et Marcellin.
+- [Issue #5](https://github.com/Marceeell1/esilv-marketpulse-IF7-tBanana/issues/5) : Écrire le cahier des charges du projet. Développeur : Loïs. Reviewers : Arnaud et Marcellin.
+- [Issue #6](https://github.com/Marceeell1/esilv-marketpulse-IF7-tBanana/issues/6) : Fix data provider and make data tests work offline. Développeur : Arnaud. Reviewer : Loïs.
+
+Chaque Issue donne les critères d'acceptation.
 
 ## 7. Lancement, test, risques et exclusions
 
