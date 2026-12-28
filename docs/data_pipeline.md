@@ -1,82 +1,77 @@
-# Documentation de la partie Data – MarketPulse
+# Data Pipeline – MarketPulse
 
-## 1. Présentation
+## 1. Source des données
 
-La partie Data du projet MarketPulse permet de récupérer les données financières de trois instruments :
+Les données financières sont récupérées depuis Yahoo Finance avec la bibliothèque Python `yfinance`.
 
-- NASDAQ Composite (`^IXIC`)
-- Microsoft (`MSFT`)
-- NVIDIA (`NVDA`)
+`yfinance` est une bibliothèque communautaire. Ce n'est pas l'API officielle de Yahoo Finance.
 
-Les données sont récupérées avec la bibliothèque Python `yfinance`.
+## 2. Instruments financiers
 
-## 2. Récupération des données
+Le projet utilise trois instruments :
 
-Le fichier `src/data/download_data.py` permet de télécharger les cours quotidiens sur une période d'un an.
+- Microsoft : ticker `MSFT`, symbole Yahoo `MSFT`.
+- NVIDIA : ticker `NVDA`, symbole Yahoo `NVDA`.
+- NASDAQ Composite : ticker `NASDAQ`, symbole Yahoo `^IXIC`.
 
-Les données récupérées sont enregistrées dans trois fichiers CSV :
+Microsoft et NVIDIA sont cotées au NASDAQ. L'indice NASDAQ Composite sert de benchmark pour les comparer.
 
-- `nasdaq_data.csv`
-- `microsoft_data.csv`
-- `nvidia_data.csv`
+## 3. Récupération des données
 
-Chaque fichier contient les colonnes suivantes :
+Le fichier `src/data/yahoo_provider.py` contient la fonction `fetch_yahoo_prices()`.
 
-- `Date` : date de cotation
-- `Close` : prix de clôture
-- `High` : prix le plus haut
-- `Low` : prix le plus bas
-- `Open` : prix d'ouverture
-- `Volume` : volume échangé
+Elle récupère un an d'historique avec une fréquence quotidienne :
 
-## 3. Vérification des données
+- Période : `1y`
+- Intervalle : `1d`
+- Prix non ajustés : `auto_adjust=False`
 
-Le fichier `src/data/check_data.py` permet de vérifier automatiquement la qualité des données.
+Les données sont renvoyées sous forme d'une liste de dictionnaires.
 
-Il contrôle trois éléments :
+Chaque ligne contient :
 
-- Les valeurs manquantes
-- Les dates en double
-- Les prix de clôture négatifs ou nuls
+- `date` : date au format AAAA-MM-JJ.
+- `ticker` : ticker de l'instrument.
+- `open` : prix d'ouverture.
+- `high` : prix le plus haut.
+- `low` : prix le plus bas.
+- `close` : prix de clôture non ajusté.
+- `volume` : volume échangé.
 
-Le programme affiche un résultat pour chaque fichier CSV.
+## 4. Jours sans cotation
 
-## 4. Tests automatiques
+Les trois séries ne contiennent pas nécessairement les mêmes dates.
 
-Le fichier `tests/test_data.py` contient trois tests réalisés avec `pytest`.
+La fonction `align_series()` de la partie Analytics conserve uniquement les dates communes aux trois séries afin de permettre une comparaison correcte.
 
-Ils vérifient que :
+## 5. Contrôle de qualité
 
-- Les données ne contiennent pas de valeurs manquantes.
-- Les dates ne sont pas dupliquées.
-- Les prix de clôture sont positifs.
+Le fichier `src/data/check_data.py` contient la fonction `check_prices()`.
 
-Pour lancer les tests :
+Elle vérifie trois éléments :
 
-```powershell
-python -m pytest -v
+- Les prix de clôture manquants (`None` ou `NaN`).
+- Les dates en double.
+- Les prix de clôture nuls ou négatifs.
+
+La fonction renvoie un dictionnaire avec trois compteurs.
+
+## 6. Tests
+
+Les tests de la partie Data se trouvent dans `tests/test_data.py`.
+
+Ils utilisent des données locales inventées. Ils ne nécessitent ni fichier CSV ni connexion à Yahoo Finance.
+
+Pour lancer les tests depuis un terminal Linux, à la racine du projet :
+
+```bash
+python -m pytest -q
+ruff check .
+ruff format --check .
 ```
 
-## 5. Commandes utiles
+## 7. Limites
 
-Pour télécharger les données :
+La récupération des données avec `yfinance` nécessite une connexion Internet et dépend du service Yahoo Finance.
 
-```powershell
-python src/data/download_data.py
-```
-
-Pour vérifier leur qualité :
-
-```powershell
-python src/data/check_data.py
-```
-
-Pour lancer les tests :
-
-```powershell
-python -m pytest -v
-```
-
-## 6. Remarque
-
-Les fichiers CSV sont générés automatiquement par le programme. Ils sont ignorés par Git et ne sont donc pas envoyés sur GitHub.
+La fonction de récupération n'est pas appelée dans les tests automatisés. Les contrôles de qualité sont testés séparément avec des données locales.
