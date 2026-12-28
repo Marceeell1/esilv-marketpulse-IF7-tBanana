@@ -1,27 +1,28 @@
+def check_prices(prices):
+    missing_values = 0
+    duplicate_dates = 0
+    invalid_closes = 0
 
-import pandas as pd
+    dates = []
 
-# Liste des fichiers à vérifier
-fichiers = [
-    "src/data/nasdaq_data.csv",
-    "src/data/microsoft_data.csv",
-    "src/data/nvidia_data.csv"
-]
+    for row in prices:
+        close = row["close"]
 
-# Vérifier chaque fichier
-for fichier in fichiers:
-    data = pd.read_csv(fichier)
+        if close is None:
+            missing_values += 1
+        elif isinstance(close, float) and close != close:
+            missing_values += 1
 
-    valeurs_manquantes = data.isnull().sum().sum()
-    dates_doubles = data["Date"].duplicated().sum()
-    prix_invalides = (data["Close"] <= 0).sum()
+        if row["date"] in dates:
+            duplicate_dates += 1
+        else:
+            dates.append(row["date"])
 
-    print("\nVérification :", fichier)
-    print("Valeurs manquantes :", valeurs_manquantes)
-    print("Dates en double :", dates_doubles)
-    print("Prix négatifs ou nuls :", prix_invalides)
+        if close is not None and close <= 0:
+            invalid_closes += 1
 
-    if valeurs_manquantes == 0 and dates_doubles == 0 and prix_invalides == 0:
-        print("Résultat : Données correctes")
-    else:
-        print("Résultat : Problème détecté")
+    return {
+        "missing_values": missing_values,
+        "duplicate_dates": duplicate_dates,
+        "invalid_closes": invalid_closes,
+    }
