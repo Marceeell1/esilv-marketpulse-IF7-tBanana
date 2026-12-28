@@ -4,6 +4,10 @@
 
 L'objectif est de développer un tableau de bord financier interactif permettant de visualiser et de comparer les performances de différents instruments financiers et d'un indice de référence.
 
+## Cahier des charges
+
+Le cahier des charges du projet est dans [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md).
+
 ## Technologies
 
 - Python 3.12
