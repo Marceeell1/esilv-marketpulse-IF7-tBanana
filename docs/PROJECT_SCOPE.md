@@ -74,7 +74,13 @@ Test :
 pytest -q
 ```
 
-Lancement : la commande sera ajoutée dans le README quand le dashboard sera prêt.
+Lancement :
+
+```bash
+bash scripts/run_dashboard.sh
+```
+
+Puis ouvrir http://127.0.0.1:8050 dans le navigateur.
 
 - Risques et dépendances externes : Yahoo Finance peut ne pas répondre, et il faut internet pour récupérer les données.
 - Exclusions : Bloomberg, mise en ligne, Docker, et les indicateurs facultatifs (volatilité, drawdown, corrélation, Sharpe).
