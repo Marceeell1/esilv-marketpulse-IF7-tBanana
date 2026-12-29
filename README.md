@@ -81,7 +81,13 @@ Les tests des couches données et analyses sont conçus pour fonctionner sans co
 
 ## Lancement
 
-Le tableau de bord Dash est encore en cours de développement. La commande de lancement sera ajoutée ici lorsque l'interface sera intégrée.
+À la racine du dépôt, avec l'environnement virtuel activé :
+
+```bash
+bash scripts/run_dashboard.sh
+```
+
+Ouvrir http://127.0.0.1:8050 dans le navigateur.
 
 ## Équipe
 
