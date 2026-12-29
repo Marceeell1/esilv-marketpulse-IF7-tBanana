@@ -97,12 +97,20 @@ Ouvrir http://127.0.0.1:8050 dans le navigateur.
 
 ## État du projet
 
-Les éléments suivants sont déjà intégrés dans la branche `main` :
+Ce qui est fait et dans la branche `main` :
 
-- La structure du projet et l'environnement de développement.
-- La récupération des cours depuis Yahoo Finance pour Microsoft, NVIDIA et le NASDAQ.
-- Les contrôles de qualité des données et leurs tests automatisés.
-- Les fonctions de calcul et de comparaison des performances.
-- Le cahier des charges du projet.
+- les données de Yahoo Finance pour Microsoft, NVIDIA et le NASDAQ
+- les contrôles sur les données
+- les calculs : rendements, performance, base 100 et écart avec l'indice
+- le dashboard Dash
+- les tests
+- le cahier des charges
 
-La prochaine étape est de terminer le tableau de bord Dash, puis d'intégrer et de vérifier l'ensemble des composants.
+## Limites connues
+
+- Il faut internet pour lancer le dashboard, parce que les prix viennent de Yahoo Finance.
+- `yfinance` n'est pas officiel, donc ça peut ne plus marcher si Yahoo change quelque chose.
+- Les prix sont téléchargés une seule fois, au lancement. Pour les mettre à jour, il faut relancer le dashboard.
+- On prend les prix de clôture, sans compter les dividendes.
+- On garde seulement les jours où on a les trois prix.
+- Les tests ne vérifient pas Yahoo ni l'affichage du dashboard.
